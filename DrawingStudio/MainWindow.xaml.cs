@@ -1,31 +1,55 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
+﻿using DrawingStudio.Services.Navigation;
+using DrawingStudio.Views.Pages;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+namespace DrawingStudio;
 
-namespace DrawingStudio
+public sealed partial class MainWindow : Window
 {
-    /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
-    /// </summary>
-    public sealed partial class MainWindow : Window
+    private readonly INavigationService _navigationService;
+
+    public MainWindow()
     {
-        public MainWindow()
+        this.InitializeComponent();
+
+        // Resolve NavigationService from DI
+        _navigationService = App.AppHost.Services.GetRequiredService<INavigationService>();
+        _navigationService.Initialize(ContentFrame);
+
+        // Fluent: custom titlebar + Mica
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(AppTitleBar);
+
+        if (MicaController.IsSupported())
         {
-            InitializeComponent();
+            SystemBackdrop = new MicaBackdrop();
         }
+
+        // Default navigation from Home
+        _navigationService.Navigate(typeof(HomePage));
+        RootNavView.SelectedItem = RootNavView.MenuItems[0];
+    }
+
+    private void RootNavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        if (args.SelectedItem is NavigationViewItem item)
+        {
+            switch (item.Tag)
+            {
+                case "home":
+                default:
+                    _navigationService.Navigate(typeof(HomePage));
+                    break;
+            }
+        }
+    }
+
+    private void RootNavView_BackRequested(NavigationView sender, NavigationViewBackRequestedEventArgs args)
+    {
+        _navigationService.GoBack();
     }
 }

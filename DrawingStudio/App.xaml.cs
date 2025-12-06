@@ -58,14 +58,27 @@ public partial class App : Application
             .Build();
     }
 
-    protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
+    protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
         base.OnLaunched(args);
+
+        // Tạo scope để lấy DbContext từ DI
+        using (var scope = AppHost.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            //await db.Database.EnsureDeletedAsync();
+            await db.Database.EnsureCreatedAsync();
+        }
 
         _window = new MainWindow();
 
         var vm = AppHost.Services.GetRequiredService<MainWindowViewModel>();
-        (_window as MainWindow)!.DataContext = vm;
+
+        if (_window.Content is FrameworkElement rootElement)
+        {
+            rootElement.DataContext = vm;
+        }
 
         _window.Activate();
     }

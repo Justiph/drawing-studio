@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="DrawingStudio.Views.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:DrawingStudio.Models"
+    mc:Ignorable="d">
+
+    <Grid Padding="24">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Drawing Studio"
+                       FontSize="28"
+                       FontWeight="SemiBold" />
+
+            <TextBlock Text="Chọn Profile để bắt đầu vẽ"
+                       FontSize="16"
+                       Opacity="0.8" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Load Profiles"
+                        Command="{Binding LoadProfilesCommand}" />
+                <Button Content="Tạo Profile mới"
+                        Command="{Binding CreateProfileCommand}" />
+            </StackPanel>
+
+            <ListView ItemsSource="{Binding Profiles}"
+                      SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
+                      Margin="0,8,0,0"
+                      Height="200">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Profile">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{x:Bind Name}" FontSize="14" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+        </StackPanel>
+    </Grid>
+</Page>
