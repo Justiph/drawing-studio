@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using DrawingStudio.Models;
+﻿using DrawingStudio.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace DrawingStudio.Data
@@ -16,10 +10,10 @@ namespace DrawingStudio.Data
         {
         }
 
-        public DbSet<Profile> Profiles => Set<Profile>();
-        public DbSet<DrawingBoard> Boards => Set<DrawingBoard>();
-        public DbSet<ShapeEntity> Shapes => Set<ShapeEntity>();
-        public DbSet<ShapeTemplate> Templates => Set<ShapeTemplate>();
+        public DbSet<Profile> Profiles { get; set; } = null!;
+        public DbSet<DrawingBoard> Boards { get; set; } = null!;
+        public DbSet<ShapeEntity> Shapes { get; set; } = null!;
+        public DbSet<ShapeTemplate> Templates { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -34,7 +28,7 @@ namespace DrawingStudio.Data
                 .Property(s => s.Type)
                 .HasConversion<string>();
 
-            // Seed data 
+            // Seeding 
             modelBuilder.Entity<Profile>().HasData(
                 new Profile
                 {
@@ -84,10 +78,9 @@ namespace DrawingStudio.Data
                     StrokeStyle = "Solid",
                     FillColor = "#FFE0E0E0",
                     TemplateId = 1,
-                    BoardId = null
+                    BoardId = null 
                 }
             );
         }
     }
 }
-
