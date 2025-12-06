@@ -18,7 +18,7 @@ namespace DrawingStudio.Models
         public double X2 { get; set; }
         public double Y2 { get; set; }
 
-        // Polygon / triangle có thể lưu thêm JSON các điểm
+        // Polygon / triangle 
         public string? PointsJson { get; set; }
 
         public string StrokeColor { get; set; } = "#FF000000";
@@ -27,11 +27,11 @@ namespace DrawingStudio.Models
 
         public string? FillColor { get; set; }
 
-        // Quan hệ với Board (nullable vì có thể là template)
+        // Board 
         public int? BoardId { get; set; }
         public DrawingBoard? Board { get; set; }
 
-        // Quan hệ với Template
+        // Template
         public int? TemplateId { get; set; }
         public ShapeTemplate? Template { get; set; }
     }

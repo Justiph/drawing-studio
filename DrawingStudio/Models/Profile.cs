@@ -13,7 +13,6 @@ namespace DrawingStudio.Models
 
         public string Name { get; set; } = string.Empty;
 
-        // Lưu dưới dạng string để cho đơn giản
         public ThemeMode ThemeMode { get; set; } = ThemeMode.System;
 
         public double DefaultBoardWidth { get; set; } = 800;
