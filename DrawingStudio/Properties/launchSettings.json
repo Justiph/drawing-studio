@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "DrawingStudio (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "DrawingStudio (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

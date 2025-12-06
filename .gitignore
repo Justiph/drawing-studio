@@ -1,0 +1,23 @@
+# Build
+bin/
+obj/
+.debug/
+.Release/
+x64/
+x86/
+
+# VS
+.vs/
+*.user
+*.suo
+
+# Packages
+.packages/
+
+# Others
+*.rsuser
+*.aps
+*.ncb
+*.sdf
+*.cache
+*.log
