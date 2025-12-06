@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace DrawingStudio.Models
+namespace DrawingStudio.Data.Models
 {
     public class Profile
     {

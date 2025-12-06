@@ -1,4 +1,4 @@
-﻿using DrawingStudio.Models;
+﻿using DrawingStudio.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace DrawingStudio.Data

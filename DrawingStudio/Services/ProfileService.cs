@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using DrawingStudio.Data;
-using DrawingStudio.Models;
+using DrawingStudio.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace DrawingStudio.Services

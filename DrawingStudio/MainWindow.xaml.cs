@@ -17,7 +17,7 @@ public sealed partial class MainWindow : Window
         this.InitializeComponent();
 
         // Resolve NavigationService from DI
-        _navigationService = App.AppHost.Services.GetRequiredService<INavigationService>();
+        _navigationService = App.GetService<INavigationService>();
         _navigationService.Initialize(ContentFrame);
 
         // Fluent: custom titlebar + Mica

@@ -22,7 +22,7 @@ namespace DrawingStudio.Views.Pages
         public HomePage()
         {
             this.InitializeComponent();
-            DataContext = App.AppHost.Services.GetRequiredService<DrawingStudio.ViewModels.HomeViewModel>();
+            DataContext = App.GetService<DrawingStudio.ViewModels.HomeViewModel>();
         }
     }
 }

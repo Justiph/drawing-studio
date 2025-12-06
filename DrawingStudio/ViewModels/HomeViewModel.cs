@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
-using DrawingStudio.Models;
+using DrawingStudio.Data.Models;
 using DrawingStudio.Services;
 
 namespace DrawingStudio.ViewModels

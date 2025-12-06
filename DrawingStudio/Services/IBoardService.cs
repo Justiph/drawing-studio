@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using DrawingStudio.Models;
+using DrawingStudio.Data.Models;
 
 namespace DrawingStudio.Services
 {
