@@ -38,6 +38,10 @@
                 </ListView.ItemTemplate>
             </ListView>
 
+            <Button Content="Dùng profile này"
+                    Margin="0,8,0,0"
+                    Command="{Binding UseProfileCommand}" />
+
         </StackPanel>
     </Grid>
 </Page>
