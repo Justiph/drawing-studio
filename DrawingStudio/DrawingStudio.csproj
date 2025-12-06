@@ -55,8 +55,6 @@
   <ItemGroup>
     <Folder Include="Converters\" />
     <Folder Include="Resources\" />
-    <Folder Include="ViewModels\" />
-    <Folder Include="Services\" />
     <Folder Include="Views\Pages\" />
   </ItemGroup>
 

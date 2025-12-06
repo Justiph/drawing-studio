@@ -14,11 +14,14 @@ using Microsoft.UI.Xaml.Shapes;
 using Windows.ApplicationModel;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
-
 using DrawingStudio.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using DrawingStudio.Services;
+using DrawingStudio.Services.Navigation;
+using DrawingStudio.ViewModels;
+
 
 namespace DrawingStudio;
 
@@ -41,15 +44,29 @@ public partial class App : Application
                     options.UseSqlite("Data Source=drawingstudio.db");
                 });
 
+                // Services
+                services.AddSingleton<INavigationService, NavigationService>();
+                services.AddScoped<IProfileService, ProfileService>();
+                services.AddScoped<IBoardService, BoardService>();
+                services.AddScoped<ITemplateService, TemplateService>();
+
+                // ViewModels
+                services.AddSingleton<MainWindowViewModel>();
+                services.AddTransient<HomeViewModel>();
+
             })
             .Build();
     }
 
-    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
         base.OnLaunched(args);
 
         _window = new MainWindow();
+
+        var vm = AppHost.Services.GetRequiredService<MainWindowViewModel>();
+        (_window as MainWindow)!.DataContext = vm;
+
         _window.Activate();
     }
 }
