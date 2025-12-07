@@ -134,5 +134,9 @@ namespace DrawingStudio.ViewModels
             _currentDrawingShape.Y2 = y;
             _currentDrawingShape = null;
         }
+
+        public IReadOnlyList<ShapeType> ShapeTypes { get; } =
+            new List<ShapeType> { ShapeType.Line, ShapeType.Rectangle };
+
     }
 }

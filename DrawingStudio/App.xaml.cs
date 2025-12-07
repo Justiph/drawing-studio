@@ -43,6 +43,7 @@ namespace DrawingStudio
                     services.AddSingleton<MainWindowViewModel>();
                     services.AddTransient<HomeViewModel>();
                     services.AddTransient<BoardManagerViewModel>();
+                    services.AddTransient<DrawingBoardViewModel>();
 
                     // MainWindow – resolve from DI
                     services.AddTransient<MainWindow>();

@@ -9,16 +9,17 @@ namespace DrawingStudio.Services
 {
     public class BoardService : IBoardService
     {
-        private readonly AppDbContext _dbContext;
+        private readonly IDbContextFactory<AppDbContext> _dbFactory;
 
-        public BoardService(AppDbContext dbContext)
+        public BoardService(IDbContextFactory<AppDbContext> dbFactory)
         {
-            _dbContext = dbContext;
+            _dbFactory = dbFactory;
         }
 
         public async Task<List<DrawingBoard>> GetByProfileAsync(int profileId)
         {
-            return await _dbContext.Boards
+            using var db = _dbFactory.CreateDbContext();
+            return await db.Boards
                 .Where(b => b.ProfileId == profileId)
                 .Include(b => b.Shapes)
                 .ToListAsync();
@@ -26,31 +27,35 @@ namespace DrawingStudio.Services
 
         public async Task<DrawingBoard?> GetByIdAsync(int id)
         {
-            return await _dbContext.Boards
+            using var db = _dbFactory.CreateDbContext();
+            return await db.Boards
                 .Include(b => b.Shapes)
                 .FirstOrDefaultAsync(b => b.Id == id);
         }
 
         public async Task<DrawingBoard> CreateAsync(DrawingBoard board)
         {
-            _dbContext.Boards.Add(board);
-            await _dbContext.SaveChangesAsync();
+            using var db = _dbFactory.CreateDbContext();
+            db.Boards.Add(board);
+            await db.SaveChangesAsync();
             return board;
         }
 
         public async Task UpdateAsync(DrawingBoard board)
         {
-            _dbContext.Boards.Update(board);
-            await _dbContext.SaveChangesAsync();
+            using var db = _dbFactory.CreateDbContext();
+            db.Boards.Update(board);
+            await db.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(int id)
         {
-            var board = await _dbContext.Boards.FindAsync(id);
+            using var db = _dbFactory.CreateDbContext();
+            var board = await db.Boards.FindAsync(id);
             if (board != null)
             {
-                _dbContext.Boards.Remove(board);
-                await _dbContext.SaveChangesAsync();
+                db.Boards.Remove(board);
+                await db.SaveChangesAsync();
             }
         }
     }

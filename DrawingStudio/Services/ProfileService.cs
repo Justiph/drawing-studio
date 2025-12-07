@@ -8,47 +8,52 @@ namespace DrawingStudio.Services
 {
     public class ProfileService : IProfileService
     {
-        private readonly AppDbContext _dbContext;
+        private readonly IDbContextFactory<AppDbContext> _dbFactory;
 
-        public ProfileService(AppDbContext dbContext)
+        public ProfileService(IDbContextFactory<AppDbContext> dbFactory)
         {
-            _dbContext = dbContext;
+            _dbFactory = dbFactory;
         }
 
         public async Task<List<Profile>> GetAllAsync()
         {
-            return await _dbContext.Profiles
+            using var db = _dbFactory.CreateDbContext();
+            return await db.Profiles
                 .Include(p => p.Boards)
                 .ToListAsync();
         }
 
         public async Task<Profile?> GetByIdAsync(int id)
         {
-            return await _dbContext.Profiles
+            using var db = _dbFactory.CreateDbContext();
+            return await db.Profiles
                 .Include(p => p.Boards)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<Profile> CreateAsync(Profile profile)
         {
-            _dbContext.Profiles.Add(profile);
-            await _dbContext.SaveChangesAsync();
+            using var db = _dbFactory.CreateDbContext();
+            db.Profiles.Add(profile);
+            await db.SaveChangesAsync();
             return profile;
         }
 
         public async Task UpdateAsync(Profile profile)
         {
-            _dbContext.Profiles.Update(profile);
-            await _dbContext.SaveChangesAsync();
+            using var db = _dbFactory.CreateDbContext();
+            db.Profiles.Update(profile);
+            await db.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(int id)
         {
-            var profile = await _dbContext.Profiles.FindAsync(id);
+            using var db = _dbFactory.CreateDbContext();
+            var profile = await db.Profiles.FindAsync(id);
             if (profile != null)
             {
-                _dbContext.Profiles.Remove(profile);
-                await _dbContext.SaveChangesAsync();
+                db.Profiles.Remove(profile);
+                await db.SaveChangesAsync();
             }
         }
     }

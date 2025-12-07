@@ -8,47 +8,52 @@ namespace DrawingStudio.Services
 {
     public class TemplateService : ITemplateService
     {
-        private readonly AppDbContext _dbContext;
+        private readonly IDbContextFactory<AppDbContext> _dbFactory;
 
-        public TemplateService(AppDbContext dbContext)
+        public TemplateService(IDbContextFactory<AppDbContext> dbFactory)
         {
-            _dbContext = dbContext;
+            _dbFactory = dbFactory;
         }
 
         public async Task<List<ShapeTemplate>> GetAllAsync()
         {
-            return await _dbContext.Templates
+            using var db = _dbFactory.CreateDbContext();
+            return await db.Templates
                 .Include(t => t.Shapes)
                 .ToListAsync();
         }
 
         public async Task<ShapeTemplate?> GetByIdAsync(int id)
         {
-            return await _dbContext.Templates
+            using var db = _dbFactory.CreateDbContext();
+            return await db.Templates
                 .Include(t => t.Shapes)
                 .FirstOrDefaultAsync(t => t.Id == id);
         }
 
         public async Task<ShapeTemplate> CreateAsync(ShapeTemplate template)
         {
-            _dbContext.Templates.Add(template);
-            await _dbContext.SaveChangesAsync();
+            using var db = _dbFactory.CreateDbContext();
+            db.Templates.Add(template);
+            await db.SaveChangesAsync();
             return template;
         }
 
         public async Task UpdateAsync(ShapeTemplate template)
         {
-            _dbContext.Templates.Update(template);
-            await _dbContext.SaveChangesAsync();
+            using var db = _dbFactory.CreateDbContext();
+            db.Templates.Update(template);
+            await db.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(int id)
         {
-            var template = await _dbContext.Templates.FindAsync(id);
+            using var db = _dbFactory.CreateDbContext();
+            var template = await db.Templates.FindAsync(id);
             if (template != null)
             {
-                _dbContext.Templates.Remove(template);
-                await _dbContext.SaveChangesAsync();
+                db.Templates.Remove(template);
+                await db.SaveChangesAsync();
             }
         }
     }

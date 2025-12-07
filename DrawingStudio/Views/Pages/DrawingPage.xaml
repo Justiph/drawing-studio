@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <Page
     x:Class="DrawingStudio.Views.Pages.DrawingPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -7,10 +6,66 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-        <TextBlock Text="Drawing Page"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="24" />
+    <Grid Padding="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Toolbar trái -->
+        <StackPanel Grid.Column="0" Spacing="12">
+            <TextBlock Text="Drawing Toolbar"
+                       FontSize="20"
+                       FontWeight="SemiBold" />
+
+            <!-- Tool -->
+            <TextBlock Text="Tool" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding ShapeTypes}"
+                      SelectedItem="{Binding SelectedTool, Mode=TwoWay}" />
+
+            <!-- Color -->
+            <TextBlock Text="Color" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <ComboBox ItemsSource="{Binding AvailableColors}"
+                      SelectedItem="{Binding SelectedColor, Mode=TwoWay}" />
+
+            <!-- Stroke thickness -->
+            <TextBlock Text="Stroke thickness" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <Slider Minimum="1"
+                    Maximum="10"
+                    Value="{Binding StrokeThickness, Mode=TwoWay}"
+                    StepFrequency="1" />
+            <TextBlock>
+                <Run Text="Thickness: " />
+                <Run Text="{Binding StrokeThickness}" />
+            </TextBlock>
+
+            <!-- Board size info -->
+            <TextBlock Text="Board size" FontWeight="SemiBold" Margin="0,12,0,0" />
+            <TextBlock>
+                <Run Text="Width: " />
+                <Run Text="{Binding BoardWidth}" />
+            </TextBlock>
+            <TextBlock>
+                <Run Text="Height: " />
+                <Run Text="{Binding BoardHeight}" />
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Canvas phải -->
+        <Border Grid.Column="1"
+                Margin="12,0,0,0"
+                BorderBrush="Gray"
+                BorderThickness="1">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto">
+                <Canvas x:Name="DrawingCanvas"
+                        Width="{Binding BoardWidth}"
+                        Height="{Binding BoardHeight}"
+                        Background="White"
+                        PointerPressed="DrawingCanvas_PointerPressed"
+                        PointerMoved="DrawingCanvas_PointerMoved"
+                        PointerReleased="DrawingCanvas_PointerReleased" />
+            </ScrollViewer>
+        </Border>
     </Grid>
 </Page>
