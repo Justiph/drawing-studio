@@ -39,6 +39,7 @@ namespace DrawingStudio
                     services.AddScoped<IBoardService, BoardService>();
                     services.AddScoped<ITemplateService, TemplateService>();
                     services.AddSingleton<IAppState, AppState>();
+                    services.AddSingleton<IThemeService, ThemeService>();
 
                     // ViewModels
                     services.AddSingleton<MainWindowViewModel>();
