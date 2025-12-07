@@ -71,7 +71,7 @@ namespace DrawingStudio.ViewModels
                 Name = "New Board",
                 Width = profile?.DefaultBoardWidth ?? 800,
                 Height = profile?.DefaultBoardHeight ?? 600,
-                Background = profile?.DefaultBackground ?? "#FFFFFFFF",
+                Background = profile?.DefaultBackground ?? "White",
                 ProfileId = profileId
             };
 

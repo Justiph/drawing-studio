@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using DrawingStudio.Data.Models;
 using DrawingStudio.ViewModels;
@@ -8,6 +8,8 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
+using System.Globalization;
+using Windows.UI;
 
 namespace DrawingStudio.Views.Pages
 {
@@ -125,23 +127,61 @@ namespace DrawingStudio.Views.Pages
             DrawingCanvas.Children.Add(rect);
         }
 
-        private Brush ToBrush(string colorName)
+        private Brush ToBrush(string colorValue)
         {
-            colorName = colorName?.Trim() ?? "";
+            if (string.IsNullOrWhiteSpace(colorValue))
+                return new SolidColorBrush(Colors.White);
 
-            switch (colorName)
+            colorValue = colorValue.Trim();
+
+            if (colorValue.StartsWith("#"))
             {
-                case "Red":
+                try
+                {
+                    if (colorValue.Length == 9) // #AARRGGBB
+                    {
+                        byte a = byte.Parse(colorValue.Substring(1, 2), NumberStyles.HexNumber);
+                        byte r = byte.Parse(colorValue.Substring(3, 2), NumberStyles.HexNumber);
+                        byte g = byte.Parse(colorValue.Substring(5, 2), NumberStyles.HexNumber);
+                        byte b = byte.Parse(colorValue.Substring(7, 2), NumberStyles.HexNumber);
+
+                        var c = Color.FromArgb(a, r, g, b);
+                        return new SolidColorBrush(c);
+                    }
+                    else if (colorValue.Length == 7) // #RRGGBB
+                    {
+                        byte r = byte.Parse(colorValue.Substring(1, 2), NumberStyles.HexNumber);
+                        byte g = byte.Parse(colorValue.Substring(3, 2), NumberStyles.HexNumber);
+                        byte b = byte.Parse(colorValue.Substring(5, 2), NumberStyles.HexNumber);
+
+                        var c = Color.FromArgb(255, r, g, b);
+                        return new SolidColorBrush(c);
+                    }
+                }
+                catch
+                {
+                    // if parsing fails, fallback to white
+                }
+            }
+
+            // 2) Support for simple color names
+            switch (colorValue.ToLowerInvariant())
+            {
+                case "red":
                     return new SolidColorBrush(Colors.Red);
-                case "Blue":
+                case "blue":
                     return new SolidColorBrush(Colors.Blue);
-                case "Green":
+                case "green":
                     return new SolidColorBrush(Colors.Green);
-                case "White":
+                case "black":
+                    return new SolidColorBrush(Colors.Black);
+                case "white":
                     return new SolidColorBrush(Colors.White);
                 default:
-                    return new SolidColorBrush(Colors.Black);
+                    // if parsing fails, fallback to white
+                    return new SolidColorBrush(Colors.White);
             }
         }
+
     }
 }
