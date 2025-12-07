@@ -41,8 +41,10 @@ public sealed partial class MainWindow : Window
             switch (item.Tag)
             {
                 case "home":
-                default:
                     _navigationService.Navigate(typeof(HomePage));
+                    break;
+                case "boards":
+                    _navigationService.Navigate(typeof(BoardManagerPage));
                     break;
             }
         }

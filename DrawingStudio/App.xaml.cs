@@ -37,10 +37,12 @@ namespace DrawingStudio
                     services.AddScoped<IProfileService, ProfileService>();
                     services.AddScoped<IBoardService, BoardService>();
                     services.AddScoped<ITemplateService, TemplateService>();
+                    services.AddSingleton<IAppState, AppState>();
 
                     // ViewModels
                     services.AddSingleton<MainWindowViewModel>();
                     services.AddTransient<HomeViewModel>();
+                    services.AddTransient<BoardManagerViewModel>();
 
                     // MainWindow – resolve from DI
                     services.AddTransient<MainWindow>();

@@ -13,6 +13,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Views\Pages\BoardManagerPage.xaml" />
+    <None Remove="Views\Pages\DrawingPage.xaml" />
     <None Remove="Views\Pages\HomePage.xaml" />
   </ItemGroup>
 
@@ -61,6 +63,16 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DrawingStudio.Data\DrawingStudio.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\Pages\DrawingPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\Pages\BoardManagerPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\Pages\HomePage.xaml">

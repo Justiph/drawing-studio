@@ -37,7 +37,9 @@
                 <controls:NavigationViewItem Content="Home"
                                              Tag="home"
                                              Icon="Home" />
-                
+                <controls:NavigationViewItem Content="Boards"
+                                 Tag="boards"
+                                 Icon="Library" />
             </controls:NavigationView.MenuItems>
 
             <Frame x:Name="ContentFrame" />
