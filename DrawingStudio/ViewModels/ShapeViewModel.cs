@@ -40,11 +40,33 @@ namespace DrawingStudio.ViewModels
         }
 
         // Drawing attributes
-        public string StrokeColor { get; set; } = "Black"; 
-        public double StrokeThickness { get; set; } = 2;
-        public string StrokeStyle { get; set; } = "Solid";
-        public string? FillColor { get; set; }
+        private string _strokeColor = "Black";
+        public string StrokeColor
+        {
+            get => _strokeColor;
+            set => SetProperty(ref _strokeColor, value);
+        }
 
+        private double _strokeThickness = 2;
+        public double StrokeThickness
+        {
+            get => _strokeThickness;
+            set => SetProperty(ref _strokeThickness, value);
+        }
+
+        private string _strokeStyle = "Solid";
+        public string StrokeStyle
+        {
+            get => _strokeStyle;
+            set => SetProperty(ref _strokeStyle, value);
+        }
+
+        private string? _fillColor;
+        public string? FillColor
+        {
+            get => _fillColor;
+            set => SetProperty(ref _fillColor, value);
+        }
 
         private bool _isSelected;
         public bool IsSelected
