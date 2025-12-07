@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
 using DrawingStudio.Data.Models;
@@ -14,7 +15,6 @@ namespace DrawingStudio.ViewModels
 
         public ObservableCollection<ShapeViewModel> Shapes { get; } = new();
 
-        // Current Drawing Board
         private DrawingBoard? _currentBoard;
         public DrawingBoard? CurrentBoard
         {
@@ -22,7 +22,6 @@ namespace DrawingStudio.ViewModels
             set => SetProperty(ref _currentBoard, value);
         }
 
-        // Board size for binding to Canvas
         private double _boardWidth = 800;
         public double BoardWidth
         {
@@ -37,7 +36,7 @@ namespace DrawingStudio.ViewModels
             set => SetProperty(ref _boardHeight, value);
         }
 
-        // Selected Tool
+        // Tool
         private ShapeType _selectedTool = ShapeType.Line;
         public ShapeType SelectedTool
         {
@@ -45,7 +44,10 @@ namespace DrawingStudio.ViewModels
             set => SetProperty(ref _selectedTool, value);
         }
 
-        // Stroke Color and Thickness
+        public IReadOnlyList<ShapeType> ShapeTypes { get; } =
+            new List<ShapeType> { ShapeType.Line, ShapeType.Rectangle };
+
+        // Color + thickness
         public List<string> AvailableColors { get; } = new() { "Black", "Red", "Blue", "Green" };
 
         private string _selectedColor = "Black";
@@ -62,10 +64,10 @@ namespace DrawingStudio.ViewModels
             set => SetProperty(ref _strokeThickness, value);
         }
 
-        // Currently drawing shape
         private ShapeViewModel? _currentDrawingShape;
 
         public IAsyncRelayCommand LoadBoardCommand { get; }
+        public IAsyncRelayCommand SaveBoardCommand { get; }
 
         public DrawingBoardViewModel(IBoardService boardService, IAppState appState)
         {
@@ -73,6 +75,7 @@ namespace DrawingStudio.ViewModels
             _appState = appState;
 
             LoadBoardCommand = new AsyncRelayCommand(LoadBoardAsync);
+            SaveBoardCommand = new AsyncRelayCommand(SaveBoardAsync);
         }
 
         private async Task LoadBoardAsync()
@@ -80,21 +83,57 @@ namespace DrawingStudio.ViewModels
             Shapes.Clear();
 
             if (_appState.CurrentBoardId is not int boardId)
-            {
                 return;
-            }
 
             var board = await _boardService.GetByIdAsync(boardId);
             if (board == null)
-            {
                 return;
-            }
 
             CurrentBoard = board;
             BoardWidth = board.Width;
             BoardHeight = board.Height;
 
-            
+            // Map shapes from entity to viewmodel
+            if (board.Shapes != null)
+            {
+                foreach (var s in board.Shapes)
+                {
+                    Shapes.Add(new ShapeViewModel
+                    {
+                        Id = s.Id,
+                        Type = s.Type,
+                        X1 = s.X1,
+                        Y1 = s.Y1,
+                        X2 = s.X2,
+                        Y2 = s.Y2,
+                        StrokeColor = s.StrokeColor,
+                        StrokeThickness = s.StrokeThickness,
+                        StrokeStyle = s.StrokeStyle,
+                        FillColor = s.FillColor
+                    });
+                }
+            }
+        }
+
+        private async Task SaveBoardAsync()
+        {
+            if (CurrentBoard == null)
+                return;
+
+            var entities = Shapes.Select(vm => new ShapeEntity
+            {
+                Type = vm.Type,
+                X1 = vm.X1,
+                Y1 = vm.Y1,
+                X2 = vm.X2,
+                Y2 = vm.Y2,
+                StrokeColor = vm.StrokeColor,
+                StrokeThickness = vm.StrokeThickness,
+                StrokeStyle = vm.StrokeStyle,
+                FillColor = vm.FillColor
+            });
+
+            await _boardService.SaveShapesAsync(CurrentBoard.Id, entities);
         }
 
         // API for drawing shapes
@@ -134,9 +173,5 @@ namespace DrawingStudio.ViewModels
             _currentDrawingShape.Y2 = y;
             _currentDrawingShape = null;
         }
-
-        public IReadOnlyList<ShapeType> ShapeTypes { get; } =
-            new List<ShapeType> { ShapeType.Line, ShapeType.Rectangle };
-
     }
 }
