@@ -33,6 +33,8 @@ namespace DrawingStudio.ViewModels
         public IAsyncRelayCommand CreateProfileCommand { get; }
         public IRelayCommand UseProfileCommand { get; }
         public IAsyncRelayCommand SaveProfileCommand { get; }
+        public IAsyncRelayCommand DeleteProfileCommand { get; }  
+
 
         public HomeViewModel(
             IProfileService profileService,
@@ -49,6 +51,7 @@ namespace DrawingStudio.ViewModels
             CreateProfileCommand = new AsyncRelayCommand(CreateProfileAsync);
             UseProfileCommand = new RelayCommand(UseProfile);
             SaveProfileCommand = new AsyncRelayCommand(SaveProfileAsync);
+            DeleteProfileCommand = new AsyncRelayCommand(DeleteProfileAsync);
         }
 
         private async Task LoadProfilesAsync()
@@ -102,5 +105,25 @@ namespace DrawingStudio.ViewModels
             }
         }
 
+        private async Task DeleteProfileAsync()
+        {
+            if (SelectedProfile == null)
+                return;
+
+            var id = SelectedProfile.Id;
+
+            // Delete profile in DB
+            await _profileService.DeleteAsync(id);
+
+            // If using this profile, clear state
+            if (_appState.CurrentProfileId == id)
+            {
+                _appState.CurrentProfile = null;
+                _appState.CurrentBoardId = null;
+            }
+
+            // Load the profile list again
+            await LoadProfilesAsync();
+        }
     }
 }

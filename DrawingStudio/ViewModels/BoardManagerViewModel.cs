@@ -26,6 +26,8 @@ namespace DrawingStudio.ViewModels
         public IAsyncRelayCommand LoadBoardsCommand { get; }
         public IAsyncRelayCommand CreateBoardCommand { get; }
         public IRelayCommand OpenBoardCommand { get; }
+        public IAsyncRelayCommand DeleteBoardCommand { get; }     
+        public IAsyncRelayCommand SaveBoardInfoCommand { get; }  
 
         public BoardManagerViewModel(
             IBoardService boardService,
@@ -39,6 +41,8 @@ namespace DrawingStudio.ViewModels
             LoadBoardsCommand = new AsyncRelayCommand(LoadBoardsAsync);
             CreateBoardCommand = new AsyncRelayCommand(CreateBoardAsync);
             OpenBoardCommand = new RelayCommand(OpenBoard);
+            DeleteBoardCommand = new AsyncRelayCommand(DeleteBoardAsync);
+            SaveBoardInfoCommand = new AsyncRelayCommand(SaveBoardInfoAsync);
         }
 
         private async Task LoadBoardsAsync()
@@ -81,9 +85,31 @@ namespace DrawingStudio.ViewModels
                 return;
 
             _appState.CurrentBoardId = SelectedBoard.Id;
-
-            // Navigate to the drawing screen
             _navigationService.Navigate(typeof(DrawingPage));
+        }
+
+        private async Task DeleteBoardAsync()
+        {
+            if (SelectedBoard == null)
+                return;
+
+            await _boardService.DeleteAsync(SelectedBoard.Id);
+
+            // If deleting the current board, clear AppState
+            if (_appState.CurrentBoardId == SelectedBoard.Id)
+            {
+                _appState.CurrentBoardId = null;
+            }
+
+            await LoadBoardsAsync();
+        }
+
+        private async Task SaveBoardInfoAsync()
+        {
+            if (SelectedBoard == null)
+                return;
+
+            await _boardService.UpdateAsync(SelectedBoard);
         }
     }
 }

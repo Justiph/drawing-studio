@@ -105,6 +105,18 @@ namespace DrawingStudio.ViewModels
             BoardWidth = board.Width;
             BoardHeight = board.Height;
 
+            // Apply default from profile (if available)
+            if (_appState.CurrentProfile != null)
+            {
+                SelectedColor = string.IsNullOrWhiteSpace(_appState.CurrentProfile.DefaultStrokeColor)
+                    ? "Black"
+                    : _appState.CurrentProfile.DefaultStrokeColor;
+                if (_appState.CurrentProfile.DefaultStrokeThickness > 0)
+                {
+                    StrokeThickness = _appState.CurrentProfile.DefaultStrokeThickness;
+                }
+            }
+
             // Map shapes from entity to viewmodel
             if (board.Shapes != null)
             {

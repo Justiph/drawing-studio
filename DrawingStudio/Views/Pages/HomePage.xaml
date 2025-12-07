@@ -9,39 +9,88 @@
     mc:Ignorable="d">
 
     <Grid Padding="24">
-        <StackPanel Spacing="12">
-            <TextBlock Text="Drawing Studio"
-                       FontSize="28"
-                       FontWeight="SemiBold" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Drawing Studio"
+                           FontSize="28"
+                           FontWeight="SemiBold" />
 
-            <TextBlock Text="Chọn Profile để bắt đầu vẽ"
-                       FontSize="16"
-                       Opacity="0.8" />
+                <TextBlock Text="Chọn Profile để bắt đầu vẽ"
+                           FontSize="16"
+                           Opacity="0.8" />
 
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="Load Profiles"
-                        Command="{Binding LoadProfilesCommand}" />
-                <Button Content="Tạo Profile mới"
-                        Command="{Binding CreateProfileCommand}" />
-            </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Load Profiles"
+                            Command="{Binding LoadProfilesCommand}" />
+                    <Button Content="Tạo Profile mới"
+                            Command="{Binding CreateProfileCommand}" />
+                    <Button Content="Xóa Profile được chọn"
+                            Command="{Binding DeleteProfileCommand}" />
+                </StackPanel>
 
-            <ListView ItemsSource="{Binding Profiles}"
-                      SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
-                      Margin="0,8,0,0"
-                      Height="200">
-                <ListView.ItemTemplate>
-                    <DataTemplate x:DataType="models:Profile">
+                <!-- Danh sách profile -->
+                <ListView ItemsSource="{Binding Profiles}"
+                          SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
+                          Margin="0,8,0,0"
+                          Height="200">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Profile">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{x:Bind Name}" FontSize="14" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Button Content="Dùng profile này"
+                        Margin="0,8,0,0"
+                        Command="{Binding UseProfileCommand}" />
+
+                <!-- Khu chỉnh sửa profile -->
+                <Border Margin="0,16,0,24"
+                        Padding="12"
+                        BorderBrush="Gray"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Profile settings"
+                                   FontSize="18"
+                                   FontWeight="SemiBold" />
+
+                        <TextBlock Text="Name" />
+                        <TextBox Text="{Binding SelectedProfile.Name, Mode=TwoWay}" />
+
+                        <TextBlock Text="Theme" Margin="0,8,0,0" />
+                        <ComboBox ItemsSource="{Binding ThemeModes}"
+                                  SelectedItem="{Binding SelectedProfile.ThemeMode, Mode=TwoWay}" />
+
+                        <TextBlock Text="Default board size" Margin="0,8,0,0" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="{x:Bind Name}" FontSize="14" />
+                            <TextBox Width="80"
+                                     Text="{Binding SelectedProfile.DefaultBoardWidth, Mode=TwoWay}" />
+                            <TextBlock Text="x"
+                                       VerticalAlignment="Center" />
+                            <TextBox Width="80"
+                                     Text="{Binding SelectedProfile.DefaultBoardHeight, Mode=TwoWay}" />
                         </StackPanel>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
 
-            <Button Content="Dùng profile này"
-                    Margin="0,8,0,0"
-                    Command="{Binding UseProfileCommand}" />
+                        <TextBlock Text="Default background (color)" Margin="0,8,0,0" />
+                        <TextBox Text="{Binding SelectedProfile.DefaultBackground, Mode=TwoWay}" />
 
-        </StackPanel>
+                        <TextBlock Text="Default stroke color" Margin="0,8,0,0" />
+                        <TextBox Text="{Binding SelectedProfile.DefaultStrokeColor, Mode=TwoWay}" />
+
+                        <TextBlock Text="Default stroke thickness" Margin="0,8,0,0" />
+                        <TextBox Text="{Binding SelectedProfile.DefaultStrokeThickness, Mode=TwoWay}" />
+
+                        <Button Content="Save profile"
+                                Margin="0,8,0,0"
+                                HorizontalAlignment="Left"
+                                Command="{Binding SaveProfileCommand}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

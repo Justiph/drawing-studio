@@ -28,6 +28,12 @@ namespace DrawingStudio.Views.Pages
         private async void DrawingPage_Loaded(object sender, RoutedEventArgs e)
         {
             await ViewModel.LoadBoardCommand.ExecuteAsync(null);
+            // Set background with Board.Background (if available)
+            var bg = ViewModel.CurrentBoard?.Background;
+            if (!string.IsNullOrWhiteSpace(bg))
+            {
+                DrawingCanvas.Background = ToBrush(bg);
+            }
             RedrawAllShapes();
         }
 
@@ -121,13 +127,21 @@ namespace DrawingStudio.Views.Pages
 
         private Brush ToBrush(string colorName)
         {
-            return colorName switch
+            colorName = colorName?.Trim() ?? "";
+
+            switch (colorName)
             {
-                "Red" => new SolidColorBrush(Colors.Red),
-                "Blue" => new SolidColorBrush(Colors.Blue),
-                "Green" => new SolidColorBrush(Colors.Green),
-                _ => new SolidColorBrush(Colors.Black),
-            };
+                case "Red":
+                    return new SolidColorBrush(Colors.Red);
+                case "Blue":
+                    return new SolidColorBrush(Colors.Blue);
+                case "Green":
+                    return new SolidColorBrush(Colors.Green);
+                case "White":
+                    return new SolidColorBrush(Colors.White);
+                default:
+                    return new SolidColorBrush(Colors.Black);
+            }
         }
     }
 }
