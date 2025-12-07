@@ -11,5 +11,6 @@ namespace DrawingStudio.Services
         Task<ShapeTemplate> CreateAsync(ShapeTemplate template);
         Task UpdateAsync(ShapeTemplate template);
         Task DeleteAsync(int id);
+        Task DeleteShapeAsync(int shapeId);
     }
 }

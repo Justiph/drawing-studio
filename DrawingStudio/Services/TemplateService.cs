@@ -69,5 +69,17 @@ namespace DrawingStudio.Services
                 await db.SaveChangesAsync();
             }
         }
+
+        public async Task DeleteShapeAsync(int shapeId)
+        {
+            using var db = _dbFactory.CreateDbContext();
+            var shape = await db.Shapes.FindAsync(shapeId);
+            if (shape != null)
+            {
+                db.Shapes.Remove(shape);
+                await db.SaveChangesAsync();
+            }
+        }
+
     }
 }
