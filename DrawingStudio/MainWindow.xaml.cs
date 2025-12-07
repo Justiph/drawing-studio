@@ -46,6 +46,9 @@ public sealed partial class MainWindow : Window
                 case "boards":
                     _navigationService.Navigate(typeof(BoardManagerPage));
                     break;
+                case "templates":
+                    _navigationService.Navigate(typeof(TemplateManagerPage));
+                    break;
             }
         }
     }

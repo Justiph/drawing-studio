@@ -38,8 +38,11 @@
                                              Tag="home"
                                              Icon="Home" />
                 <controls:NavigationViewItem Content="Boards"
-                                 Tag="boards"
-                                 Icon="Library" />
+                                             Tag="boards"
+                                             Icon="Library" />
+                <controls:NavigationViewItem Content="Templates"
+                                             Tag="templates"
+                                             Icon="OutlineStar" />
             </controls:NavigationView.MenuItems>
 
             <Frame x:Name="ContentFrame" />

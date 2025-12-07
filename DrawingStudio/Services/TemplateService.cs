@@ -49,10 +49,23 @@ namespace DrawingStudio.Services
         public async Task DeleteAsync(int id)
         {
             using var db = _dbFactory.CreateDbContext();
-            var template = await db.Templates.FindAsync(id);
+
+            // Load template with shapes
+            var template = await db.Templates
+                .Include(t => t.Shapes)
+                .FirstOrDefaultAsync(t => t.Id == id);
+
             if (template != null)
             {
+                // Delete all shapes belonging to this template first
+                if (template.Shapes != null)
+                {
+                    db.Shapes.RemoveRange(template.Shapes);
+                }
+
+                // Then delete the template
                 db.Templates.Remove(template);
+
                 await db.SaveChangesAsync();
             }
         }
