@@ -6,12 +6,14 @@ using CommunityToolkit.Mvvm.Input;
 using DrawingStudio.Data.Models;
 using DrawingStudio.Services;
 
+
 namespace DrawingStudio.ViewModels
 {
     public class DrawingBoardViewModel : ViewModelBase
     {
         private readonly IBoardService _boardService;
         private readonly IAppState _appState;
+        private readonly ITemplateService _templateService;
 
         public ObservableCollection<ShapeViewModel> Shapes { get; } = new();
 
@@ -68,14 +70,24 @@ namespace DrawingStudio.ViewModels
 
         public IAsyncRelayCommand LoadBoardCommand { get; }
         public IAsyncRelayCommand SaveBoardCommand { get; }
+        public IAsyncRelayCommand SaveSelectedShapeAsTemplateCommand { get; }
 
-        public DrawingBoardViewModel(IBoardService boardService, IAppState appState)
+        private ShapeViewModel? _selectedShape;
+        public ShapeViewModel? SelectedShape
+        {
+            get => _selectedShape;
+            set => SetProperty(ref _selectedShape, value);
+        }
+
+        public DrawingBoardViewModel(IBoardService boardService, IAppState appState, ITemplateService templateService)
         {
             _boardService = boardService;
             _appState = appState;
+            _templateService = templateService;
 
             LoadBoardCommand = new AsyncRelayCommand(LoadBoardAsync);
             SaveBoardCommand = new AsyncRelayCommand(SaveBoardAsync);
+            SaveSelectedShapeAsTemplateCommand = new AsyncRelayCommand(SaveSelectedShapeAsTemplateAsync);
         }
 
         private async Task LoadBoardAsync()
@@ -135,6 +147,35 @@ namespace DrawingStudio.ViewModels
 
             await _boardService.SaveShapesAsync(CurrentBoard.Id, entities);
         }
+
+        private async Task SaveSelectedShapeAsTemplateAsync()
+        {
+            if (SelectedShape == null)
+                return;
+
+            // Map from ShapeViewModel to ShapeEntity
+            var entity = new ShapeEntity
+            {
+                Type = SelectedShape.Type,
+                X1 = SelectedShape.X1,
+                Y1 = SelectedShape.Y1,
+                X2 = SelectedShape.X2,
+                Y2 = SelectedShape.Y2,
+                StrokeColor = SelectedShape.StrokeColor,
+                StrokeThickness = SelectedShape.StrokeThickness,
+                StrokeStyle = SelectedShape.StrokeStyle,
+                FillColor = SelectedShape.FillColor
+            };
+
+            var template = new ShapeTemplate
+            {
+                Name = $"Template {SelectedShape.Type}"
+            };
+            template.Shapes.Add(entity);
+
+            await _templateService.CreateAsync(template);
+        }
+
 
         // API for drawing shapes
 
