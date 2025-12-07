@@ -47,7 +47,16 @@ namespace DrawingStudio.ViewModels
         }
 
         public IReadOnlyList<ShapeType> ShapeTypes { get; } =
-            new List<ShapeType> { ShapeType.Line, ShapeType.Rectangle };
+            new List<ShapeType>
+            {
+                ShapeType.Line,
+                ShapeType.Rectangle,
+                ShapeType.Oval,
+                ShapeType.Circle,
+                ShapeType.Triangle,
+                ShapeType.Polygon
+            };
+
 
         // Color + thickness
         public List<string> AvailableColors { get; } = new() { "Black", "Red", "Blue", "Green" };
@@ -65,6 +74,18 @@ namespace DrawingStudio.ViewModels
             get => _strokeThickness;
             set => SetProperty(ref _strokeThickness, value);
         }
+
+        // Stroke styles
+        public IReadOnlyList<string> StrokeStyles { get; } =
+            new List<string> { "Solid", "Dashed" };
+
+        private string _selectedStrokeStyle = "Solid";
+        public string SelectedStrokeStyle
+        {
+            get => _selectedStrokeStyle;
+            set => SetProperty(ref _selectedStrokeStyle, value);
+        }
+
 
         private ShapeViewModel? _currentDrawingShape;
 
@@ -201,7 +222,8 @@ namespace DrawingStudio.ViewModels
                 X2 = x,
                 Y2 = y,
                 StrokeColor = SelectedColor,
-                StrokeThickness = StrokeThickness
+                StrokeThickness = StrokeThickness,
+                StrokeStyle = SelectedStrokeStyle
             };
 
             _currentDrawingShape = shape;

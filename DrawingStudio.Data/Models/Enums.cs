@@ -8,12 +8,12 @@ namespace DrawingStudio.Data.Models
 {
     public enum ShapeType
     {
-        Line,
-        Rectangle,
-        Oval,
-        Circle,
-        Triangle,
-        Polygon
+        Line = 0,
+        Rectangle = 1,
+        Oval = 2,
+        Circle = 3,
+        Triangle = 4,
+        Polygon = 5
     }
 
     public enum ThemeMode
