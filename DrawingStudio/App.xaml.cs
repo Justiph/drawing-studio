@@ -16,6 +16,7 @@ namespace DrawingStudio
     {
         public IHost AppHost { get; private set; }
         private Window? _window;
+        public Window? MainWindow => _window;
 
         public App()
         {
