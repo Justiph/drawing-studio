@@ -58,5 +58,36 @@ namespace DrawingStudio.Services
                 await db.SaveChangesAsync();
             }
         }
+
+        public async Task SaveShapesAsync(int boardId, IEnumerable<ShapeEntity> shapes)
+        {
+            using var db = _dbFactory.CreateDbContext();
+
+            var board = await db.Boards
+                .Include(b => b.Shapes)
+                .FirstOrDefaultAsync(b => b.Id == boardId);
+
+            if (board == null)
+            {
+                return;
+            }
+
+            // Delete old shapes
+            db.Shapes.RemoveRange(board.Shapes);
+
+            // Prepare new shapes
+            var shapeList = new List<ShapeEntity>();
+            foreach (var s in shapes)
+            {
+                s.Id = 0; // ensure EF treats as new entity
+                s.BoardId = boardId;
+                s.TemplateId = null;
+                shapeList.Add(s);
+            }
+
+            await db.Shapes.AddRangeAsync(shapeList);
+            await db.SaveChangesAsync();
+        }
+
     }
 }
