@@ -53,6 +53,31 @@
             <Button Content="Save board"
                     Margin="0,12,0,0"
                     Command="{Binding SaveBoardCommand}" />
+
+            <TextBlock Text="Shapes in board"
+                       FontWeight="SemiBold"
+                       Margin="0,16,0,4" />
+
+            <ListView ItemsSource="{Binding Shapes}"
+                      SelectedItem="{Binding SelectedShape, Mode=TwoWay}"
+                      Height="150"> 
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock Text="{Binding Type}" />
+                            <TextBlock Text="(" />
+                            <TextBlock Text="{Binding X1}" />
+                            <TextBlock Text="," />
+                            <TextBlock Text="{Binding Y1}" />
+                            <TextBlock Text=")" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Button Content="Save selected as template"
+                    Margin="0,8,0,0"
+                    Command="{Binding SaveSelectedShapeAsTemplateCommand}" />
         </StackPanel>
 
         <!-- Canvas on the right -->
