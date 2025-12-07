@@ -9,79 +9,103 @@
 
     <Grid Padding="16">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="240" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Toolbar on the left -->
-        <StackPanel Grid.Column="0" Spacing="12">
-            <TextBlock Text="Drawing Toolbar"
-                       FontSize="20"
-                       FontWeight="SemiBold" />
+        <!-- Toolbar + manage shape -->
+        <ScrollViewer Grid.Column="0"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Drawing Toolbar"
+                           FontSize="20"
+                           FontWeight="SemiBold" />
 
-            <!-- Tool -->
-            <TextBlock Text="Tool" FontWeight="SemiBold" />
-            <ComboBox ItemsSource="{Binding ShapeTypes}"
-                      SelectedItem="{Binding SelectedTool, Mode=TwoWay}" />
+                <!-- Tool -->
+                <TextBlock Text="Tool" FontWeight="SemiBold" />
+                <ComboBox ItemsSource="{Binding ShapeTypes}"
+                          SelectedItem="{Binding SelectedTool, Mode=TwoWay}" />
 
-            <!-- Color -->
-            <TextBlock Text="Color" FontWeight="SemiBold" Margin="0,8,0,0" />
-            <ComboBox ItemsSource="{Binding AvailableColors}"
-                      SelectedItem="{Binding SelectedColor, Mode=TwoWay}" />
+                <!-- Color -->
+                <TextBlock Text="Stroke color" FontWeight="SemiBold" Margin="0,8,0,0" />
+                <ComboBox ItemsSource="{Binding AvailableColors}"
+                          SelectedItem="{Binding SelectedColor, Mode=TwoWay}" />
 
-            <!-- Stroke thickness -->
-            <TextBlock Text="Stroke thickness" FontWeight="SemiBold" Margin="0,8,0,0" />
-            <Slider Minimum="1"
-                    Maximum="10"
-                    Value="{Binding StrokeThickness, Mode=TwoWay}"
-                    StepFrequency="1" />
-            <TextBlock>
-                <Run Text="Thickness: " />
-                <Run Text="{Binding StrokeThickness}" />
-            </TextBlock>
+                <!-- Stroke thickness -->
+                <TextBlock Text="Stroke thickness" FontWeight="SemiBold" Margin="0,8,0,0" />
+                <Slider Minimum="1"
+                        Maximum="10"
+                        Value="{Binding StrokeThickness, Mode=TwoWay}"
+                        StepFrequency="1" />
+                <TextBlock>
+                    <Run Text="Thickness: " />
+                    <Run Text="{Binding StrokeThickness}" />
+                </TextBlock>
 
-            <!-- Board size info -->
-            <TextBlock Text="Board size" FontWeight="SemiBold" Margin="0,12,0,0" />
-            <TextBlock>
-                <Run Text="Width: " />
-                <Run Text="{Binding BoardWidth}" />
-            </TextBlock>
-            <TextBlock>
-                <Run Text="Height: " />
-                <Run Text="{Binding BoardHeight}" />
-            </TextBlock>
+                <!-- Stroke style -->
+                <TextBlock Text="Stroke style" FontWeight="SemiBold" Margin="0,8,0,0" />
+                <ComboBox ItemsSource="{Binding StrokeStyles}"
+                          SelectedItem="{Binding SelectedStrokeStyle, Mode=TwoWay}" />
 
-            <Button Content="Save board"
-                    Margin="0,12,0,0"
-                    Command="{Binding SaveBoardCommand}" />
+                <!-- Board info -->
+                <TextBlock Text="Board size" FontWeight="SemiBold" Margin="0,12,0,0" />
+                <TextBlock>
+                    <Run Text="Width: " />
+                    <Run Text="{Binding BoardWidth}" />
+                </TextBlock>
+                <TextBlock>
+                    <Run Text="Height: " />
+                    <Run Text="{Binding BoardHeight}" />
+                </TextBlock>
 
-            <TextBlock Text="Shapes in board"
-                       FontWeight="SemiBold"
-                       Margin="0,16,0,4" />
+                <Button Content="Save board"
+                        Margin="0,8,0,0"
+                        Command="{Binding SaveBoardCommand}" />
 
-            <ListView ItemsSource="{Binding Shapes}"
-                      SelectedItem="{Binding SelectedShape, Mode=TwoWay}"
-                      Height="150"> 
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="4">
-                            <TextBlock Text="{Binding Type}" />
-                            <TextBlock Text="(" />
-                            <TextBlock Text="{Binding X1}" />
-                            <TextBlock Text="," />
-                            <TextBlock Text="{Binding Y1}" />
-                            <TextBlock Text=")" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
+                <!-- Shapes list -->
+                <TextBlock Text="Shapes in board"
+                           FontWeight="SemiBold"
+                           Margin="0,16,0,4" />
 
-            <Button Content="Save selected as template"
-                    Margin="0,8,0,0"
-                    Command="{Binding SaveSelectedShapeAsTemplateCommand}" />
-        </StackPanel>
+                <ListView ItemsSource="{Binding Shapes}"
+                          SelectedItem="{Binding SelectedShape, Mode=TwoWay}"
+                          Height="150">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="{Binding Type}" />
+                                <TextBlock Text="(" />
+                                <TextBlock Text="{Binding X1}" />
+                                <TextBlock Text="," />
+                                <TextBlock Text="{Binding Y1}" />
+                                <TextBlock Text=")" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
 
-        <!-- Canvas on the right -->
+                <!-- Adjust drawed shape -->
+                <TextBlock Text="Selected shape"
+                           FontWeight="SemiBold"
+                           Margin="0,12,0,4" />
+
+                <TextBlock Text="Stroke color" />
+                <ComboBox ItemsSource="{Binding AvailableColors}"
+                          SelectedItem="{Binding SelectedShape.StrokeColor, Mode=TwoWay}" />
+
+                <TextBlock Text="Stroke thickness" Margin="0,8,0,0" />
+                <TextBox Text="{Binding SelectedShape.StrokeThickness, Mode=TwoWay}" />
+
+                <TextBlock Text="Fill color" Margin="0,8,0,0" />
+                <TextBox Text="{Binding SelectedShape.FillColor, Mode=TwoWay}" />
+
+                <Button Content="Save selected as template"
+                        Margin="0,12,0,0"
+                        Command="{Binding SaveSelectedShapeAsTemplateCommand}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Canvas -->
         <Border Grid.Column="1"
                 Margin="12,0,0,0"
                 BorderBrush="Gray"
@@ -99,3 +123,4 @@
         </Border>
     </Grid>
 </Page>
+
