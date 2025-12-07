@@ -12,7 +12,7 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Toolbar trái -->
+        <!-- Toolbar on the left -->
         <StackPanel Grid.Column="0" Spacing="12">
             <TextBlock Text="Drawing Toolbar"
                        FontSize="20"
@@ -49,9 +49,13 @@
                 <Run Text="Height: " />
                 <Run Text="{Binding BoardHeight}" />
             </TextBlock>
+
+            <Button Content="Save board"
+                    Margin="0,12,0,0"
+                    Command="{Binding SaveBoardCommand}" />
         </StackPanel>
 
-        <!-- Canvas phải -->
+        <!-- Canvas on the right -->
         <Border Grid.Column="1"
                 Margin="12,0,0,0"
                 BorderBrush="Gray"
